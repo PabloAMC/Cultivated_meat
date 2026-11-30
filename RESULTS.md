@@ -65,7 +65,7 @@ A cut (a steak or fillet) is cells bound with plant protein, and shoppers are ta
 as much of the credit shoppers give real meat as it had plant protein. Now a cut that is a share c of cells keeps c^1.2 of that
 credit: 77% at 80% cells, not 80%.
 - **Where 1.2 comes from.** No study varies the share of cultivated cells, so the evidence is meat blended with plants. In a choice
-  study of labelled beef, half-beef and plant burgers (Asioli et al. 2023; about 2,400 people in three countries) the half-beef
+  study of labelled beef, half-beef and plant burgers (Asioli et al. 2023; 651 people in three countries in the arm given no added information, about 2,500 in the study) the half-beef
   burger kept 0.43 of beef's advantage over the plant burger, a little less than half.
 - **The evidence points both ways, so the bands draw the exponent from 0.4 to 2.5.** Tasted blind, a blend loses little (0.2–0.5).
   In a German and Belgian choice study it loses much more (2 or above). Across that range the low-lactate example's share runs

@@ -1219,7 +1219,7 @@ REGISTRY: dict[str, Input] = {
         "adapting CHO to low-lactate culture; 0.42 allows a little for meat cells, for which nothing is measured",
         lo=0.39, hi=0.6, mode=0.42,
         note="SELECTION OR ADAPTATION. No value for muscle, fat or fish cells has been published"),
-    "sc_lac_measured": Input(1.05, "mol lactate / mol glucose", "[Pasitka et al. 2024, snippet; "
+    "sc_lac_measured": Input(1.05, "mol lactate / mol glucose", "[Pasitka et al. 2024, full text: 76 g of lactate from 145 g of glucose per kg of wet biomass; "
         "waste_tricks_sizing.md] chicken cells in perfusion; bovine cells similar", lo=0.8, hi=1.4, mode=1.05,
         note="ordinary pharma cells make about 1.4"),
     "sc_glc_measured": Input(0.84, "mol glucose/kg wet", "[waste_tricks_sizing.md section C2: 0.4-0.6 kg glucose per kg dry "
@@ -1397,7 +1397,7 @@ REGISTRY: dict[str, Input] = {
     "cr_nh3_engineering": Input(0.0, "mol/kg wet", "[ISCCM11 poster, 2025, culturedmeatconference.com] knocking out glutaminases and "
         "asparaginase eliminated ammonia during growth; an Upside Foods patent describes glutamine-synthetase lines (about 20% less, "
         "GFI bioprocess deep dive)", note="a conference poster, not peer reviewed; cell type as reported there"),
-    "cr_lac_feed": Input(1.05, "mol/mol glucose", "[Pasitka et al. 2024, snippet] chicken fibroblasts in TFF perfusion, animal-free "
+    "cr_lac_feed": Input(1.05, "mol/mol glucose", "[Pasitka et al. 2024, full text: 76 g of lactate from 145 g of glucose per kg of wet biomass] chicken fibroblasts in TFF perfusion, animal-free "
         "medium: 76 g lactate per 145 g glucose", note="no lower lactate yield found for a meat cell, by feed or otherwise"),
     "cr_lac_select_other": Input(0.0, "mol/mol glucose", "[Gagnon et al. 2011, abstract; Mayrhofer et al. 2020, FT-sum; Freund and "
         "Croughan 2018] CHO: glucose fed only as the pH rises (HIPDOG) eliminated lactate build-up in fed-batch up to 2,500 L, and "
@@ -2490,7 +2490,7 @@ REGISTRY: dict[str, Input] = {
     # real-meat credit (meat_market.blend_kept). 1 is the linear rule the model used until then.
     "blend_curve": Input(1.2, "-", "[Asioli et al. 2023, doi:10.1002/aepp.13283; hybrid_demand_evidence.md] exponent of the "
         "blend rule: a product that is a share s of cells keeps s ** blend_curve of the credit shoppers give real meat. In "
-        "Asioli's labelled choice among burgers (about 2,400 people, UK, Spain, Denmark) a 50/50 beef-plant burger keeps 0.42, "
+        "Asioli's labelled choice among burgers (about 2,500 people in the UK, Spain and Denmark; 651 in the arm with no added information, used here) a 50/50 beef-plant burger keeps 0.42, "
         "0.48 and 0.39 of beef's advantage over the plant burger, mean 0.43, so 0.5 ** x = 0.43 gives 1.2. The evidence is from "
         "blends of meat and plants: no study varies the share of cultivated cells",
         lo=0.4, hi=2.5, mode=1.2,

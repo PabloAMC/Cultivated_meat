@@ -30,7 +30,7 @@ Model-style washout: L/kg = max(mol NH3 per kg / limit, mol lactate per kg / lim
 The file is cut off mid-row at the end of section 3 ("Lactic acid rec"); sections beyond that do not exist. What I re-checked:
 
 - Hubalek numbers (56.3 +/- 17.3 fmol/cell/h, DT 25.7 h; DTs 38.0 / 42.9 / 47.6 / 48.8 / 54.2 h; 5 mM and 2 mM thresholds): confirmed (FT-sum). Added: the same paper's shaker value is about 5 fmol/cell/h, 10-fold lower, which the earlier note mentions but does not treat as a source of uncertainty (see Q1).
-- Pasitka 145 / 76 / 2.4 g and the 3 mM / 30 mM set-points: confirmed in two snippets. The earlier note's "2 L bioreactors" is not confirmed by anything I could open. A second snippet gives 252 g glucose and 131 g lactate for the 50,000 L analysis. Basis still unknown.
+- Pasitka 145 / 76 / 2.4 g and the 3 mM / 30 mM set-points: confirmed in two snippets. The earlier note's "2 L bioreactors" is not confirmed by anything I could open. A second snippet gives 252 g glucose and 131 g lactate for the 50,000 L analysis. Basis still unknown. **Settled 2026-11-30 from the full text** (the project's copy, `Cultivated_meat_TEAs/Patiksa24Empirical.pdf`): the 145 g, 76 g and 2.4 g are "for each 1 kg of wet biomass produced" (Fig. 3k), in a 1.8 L bioreactor that made 1.7 kg of wet biomass from 110 L of medium over 20 days (about 65 L a kilo, doubling time 61 hours). The 252 g and 131 g are not in the main text.
 - Humbird: confirmed the limits (5 mM NH3, 50 mM lactate), the 195 g/L at 1 RV/d enhanced case, 20 g/L at 2 RV/d wild type, and stoichiometry (Lac/Glc 1.77 stated for wild type; reaction coefficients imply 1.42 and 0.28; the summariser's derivation, not stated by the paper). The paper states no L/kg figure; the model's 11 and 190 L/kg are the project's own derivation.
 - Not re-checked: Ozturk 1992 (4 mM, 55 mM), Lao and Toth 1997, Freund and Croughan 2018, Hefzi 2024, Wieczorkiewicz 2020, Podolinnaia 2023, YekrangSafakar 2022.
 
@@ -186,7 +186,7 @@ Reading for the model: `waste = 0.25` (about 56 L/kg) is roughly where today's b
 
 ## Not verified / not found
 
-- Pasitka 2024 full text, the basis of 145 g / 76 g / 2.4 g and 252 g / 131 g, bioreactor volume, perfusion rate, and any L/kg: paper not accessible (paywall; ResearchGate 403). Only snippets and press.
+- Pasitka 2024 full text, the basis of 145 g / 76 g / 2.4 g and 252 g / 131 g, bioreactor volume, perfusion rate, and any L/kg: paper not accessible (paywall; ResearchGate 403). Only snippets and press. (Read in full on 2026-11-30; see section above.)
 - Hubalek lactate and glucose rates (figures only); cause of the 10-fold spinner vs shaker ammonia difference.
 - Any quantitative CHO/HEK ammonia yield per glutamine or per cell; GS-CHO vs glutamine-fed ammonia numbers.
 - Lactate and ammonia yields for fish, quail (Vow), Sf9 (only qualitative), UPSIDE, SuperMeat, Mosa Meat beyond Hubalek, Stout/Kaplan immortalised bovine lines (searches returned nothing on metabolite yields).

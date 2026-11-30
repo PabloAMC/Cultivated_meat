@@ -658,7 +658,7 @@ def airlift_check(x: float = 100.0, vessel_m3: float | None = None, height: floa
 # 6. Named cases: what the cells are like x what the tank has (RESULTS.md tables)
 # ----------------------------------------------------------------------------
 # explore() arguments. Sources: research_notes/waste_tricks_sizing.md (Hubalek 2023, bovine fibro-adipogenic
-# progenitors, full text; Pasitka 2024 chicken lactate yield, snippet), and the floor's own assumptions.
+# progenitors, full text; Pasitka 2024 chicken lactate yield, full text), and the floor's own assumptions.
 # Tags: what a trick or a cell case needs. "feed or process" (no change to the cells), "selection or adaptation"
 # (cells chosen or adapted, no engineering; easier to regulate), "genetic engineering".
 FEED, SELECT, GE = "feed or process", "selection or adaptation", "genetic engineering"
