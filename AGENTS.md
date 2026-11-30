@@ -130,8 +130,8 @@ There are 617 inputs, each defined once in `inputs.py` and listed in full, with 
 | fitted | fitted to data: the model solves it so that it reproduces an observed figure | 10 |
 | derived | derived by arithmetic from published figures | 51 |
 | company | a company's or a vendor's figure, not peer reviewed | 60 |
-| published_partly | a published figure, read only in part (a snippet, an abstract or a second-hand citation) | 49 |
-| published | a published or observed figure (a paper, a report read in full, a market price, official statistics) | 296 |
+| published_partly | a published figure, read only in part (a snippet, an abstract or a second-hand citation) | 47 |
+| published | a published or observed figure (a paper, a report read in full, a market price, official statistics) | 298 |
 | untagged | no source tag | 1 |
 
 ### The inputs that move the cost most
@@ -519,7 +519,7 @@ Value, unit, Monte Carlo range (triangular lo, mode, hi unless marked lognormal:
 | `sc_nh3_ordinary` | 0.7 | mol/kg wet | 0.09, 0.7, 0.95 | published |  | Hubalek et al. 2023, full text |
 | `sc_lac_engineered` | 0.279 | mol lactate / mol glucose | 0.06, 0.279, 0.28 | published |  | Humbird-R, reaction 2.11 |
 | `sc_lac_selected` | 0.42 | mol lactate / mol glucose | 0.39, 0.42, 0.6 | published | **[cost]** | waste_tricks_sizing.md |
-| `sc_lac_measured` | 1.05 | mol lactate / mol glucose | 0.8, 1.05, 1.4 | published_partly |  | Pasitka et al. 2024, snippet; waste_tricks_sizing.md |
+| `sc_lac_measured` | 1.05 | mol lactate / mol glucose | 0.8, 1.05, 1.4 | published |  | Pasitka et al. 2024, full text: 76 g of lactate from 145 g of glucose per kg of wet biomass; waste_tricks_sizing.md |
 | `sc_glc_measured` | 0.84 | mol glucose/kg wet | 0.67, 0.84, 3.6 | published |  | waste_tricks_sizing.md section C2: 0.4-0.6 kg glucose per kg dry cells, cross-checked by Freund's CHO, 0.98 mol/kg |
 | `sc_mass_selected_pg` | 2000 | pg wet per cell | 1000, 2000, 3000 | judgement | **[cost]** | judgement |
 | `sc_td_central` | 36 | h | 26, 36, 43 | judgement |  | Hubalek et al. 2023; judgement |
@@ -563,7 +563,7 @@ Value, unit, Monte Carlo range (triangular lo, mode, hi unless marked lognormal:
 | `cr_nh3_feed` | 0.14 | mol/kg wet | fixed | published |  | Hubalek et al. 2023, full text |
 | `cr_nh3_select_other` | 0.054 | mol/kg wet | fixed | published |  | Mayrhofer et al. 2020, FT-sum; Humbird 2021 |
 | `cr_nh3_engineering` | 0 | mol/kg wet | fixed | company |  | ISCCM11 poster, 2025, culturedmeatconference.com |
-| `cr_lac_feed` | 1.05 | mol/mol glucose | fixed | published_partly |  | Pasitka et al. 2024, snippet |
+| `cr_lac_feed` | 1.05 | mol/mol glucose | fixed | published |  | Pasitka et al. 2024, full text: 76 g of lactate from 145 g of glucose per kg of wet biomass |
 | `cr_lac_select_other` | 0 | mol/mol glucose | fixed | published_partly |  | Gagnon et al. 2011, abstract; Mayrhofer et al. 2020, FT-sum; Freund and Croughan 2018 |
 | `cr_lac_engineering` | 0 | mol/mol glucose | fixed | published |  | Hefzi et al. 2024, preprint |
 | `cr_td_feed` | 25.7 | h | fixed | published |  | Hubalek et al. 2023 |

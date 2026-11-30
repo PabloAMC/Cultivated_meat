@@ -2260,7 +2260,7 @@ share_vol = Σ (ω_i / Σ ω_k) s_i;   share_val = Σ (p_i ω_i / Σ p_k ω_k) s
   with γ the input `blend_curve`, 1.2: at 80% cells a cut keeps 77% and carries −1.24 utils. The cell share is the same figure the
   cut's cost uses (1 − `scaffold_frac`), so fewer cells make a cut cheaper and less liked together.
   - **Where γ comes from** (`research_notes/hybrid_demand_evidence.md`). No study varies the share of cultivated cells, so the
-    evidence is meat blended with plants. In Asioli et al. 2023 (about 2,400 people in the UK, Spain and Denmark choosing among
+    evidence is meat blended with plants. In Asioli et al. 2023 (about 2,500 people in the UK, Spain and Denmark, 651 of them in the arm given no added information, choosing among
     labelled beef, 50/50 and plant burgers) the 50/50 burger keeps 0.42, 0.48 and 0.39 of beef's advantage over the plant burger,
     mean 0.43; 0.5^γ = 0.43 gives γ = 1.2. It is the like-for-like study: the demand model's weights also come from choices among
     labelled products.

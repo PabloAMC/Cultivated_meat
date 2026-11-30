@@ -46,7 +46,7 @@ doubling under 42.9 hours). The verdict never says engineering is necessary.
   model with an AI assistant, not measured) of about 20% that selection reaches 0.055 in a meat cell; no meat cell has shown it.
 
 **Lactate** (mol per mol of all glucose taken up; lower is better).
-- *Meat cells: 1.05,* chicken fibroblasts in TFF perfusion (Pasitka et al. 2024, snippet). No lower figure was found for a meat cell
+- *Meat cells: 1.05,* chicken fibroblasts in TFF perfusion (Pasitka et al. 2024, full text: 76 g of lactate from 145 g of glucose per kilo of wet biomass). No lower figure was found for a meat cell
   by any route.
 - *No engineering, other cells only: zero.* Feeding glucose only as the pH rises (HIPDOG) eliminated lactate build-up in CHO fed-batch
   up to 2,500 L (Gagnon et al. 2011, abstract); glucose-limited CHO perfusion turned the cells to consuming lactate (Mayrhofer 2020);
