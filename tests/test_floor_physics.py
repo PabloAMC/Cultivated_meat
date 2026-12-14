@@ -211,11 +211,16 @@ def check() -> list:
         fails.append(f"Vow reconstruction: output {vow['output']:.1f} t/m3/yr outside its stated range")
     # back-test: the model allows the densities reported and gives less medium than real runs used
     bt = {(r[0], r[1]): r for r in fp.backtest()}
-    if len(bt) != 8:
-        fails.append("back-test: expected eight rows")
+    if len(bt) != 11:
+        fails.append("back-test: expected eleven rows")
     sm = bt[("Chicken, 10 L perfusion (SuperMeat 2024)", "medium, L per kg of cells")]
     if not (1.2 < sm[2] / sm[3] < 1.7):
         fails.append(f"back-test: SuperMeat medium ratio moved ({sm[2] / sm[3]:.2f})")
+    # Meatly 2026 preprint: the cells' glucose balance at 2 ng matches the run's measured glucose per cell grown
+    for what, lo, hi in (("glucose, pmol per cell grown", 0.8, 1.25), ("medium, L per 10^9 cells grown", 0.65, 1.1)):
+        r = bt[("Chicken DF-1, 1 L acoustic perfusion (Meatly 2026)", what)]
+        if not (lo < r[2] / r[3] < hi):
+            fails.append(f"back-test: Meatly {what} ratio moved ({r[2] / r[3]:.2f})")
     # drained-and-refilled tanks: the waste they hold caps the density; growth factors scale with medium. 2026-11-21: the least
     # medium flow's cap is now times pf_batch_end_x, as the other wastes' are (92 -> 120 g/L), so ammonia and lactate set it at
     # 116 g/L (the check was "the medium-flow cap near 92 g/L")

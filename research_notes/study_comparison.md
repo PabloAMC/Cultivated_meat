@@ -381,6 +381,9 @@ notes, the two books' text, the FDA filings):
 | SuperMeat's fat-differentiated chicken cells | 1.75 ng weighed; 2.2 to 2.3 ng from a 16 µm diameter | in suspension, scaffold-free | SuperMeat 2024, PDF pages 3 and 15-16 (company report) |
 | chicken DF-1 fibroblasts | about 1.0 ng | in suspension | Tufts preprint, 2025 |
 
+Added 2026-12-14: Lopes and Cruz 2026 (Meatly preprint) take 3 ng a cell for the same DF-1 line, "an internal estimate" citing a growth
+simulation (Hauser 2024); it is not a measurement and is not used (`evidence_meatly_acoustic_2026.md`).
+
 Not used as the bound: Pasitka 2024's 3.3 ng (430 g/L over 130 million cells a mL) and 9.8 ng (1.7 kg over 173 billion cells): both
 are wet-pellet weight over cell count and disagree with each other by a factor of three; the Cultivated Meat book's 3.5 ng, which is
 calculated from a techno-economic analysis (Myers et al. 2023). No mature adipocyte has a measured size in suspension. So the bound is

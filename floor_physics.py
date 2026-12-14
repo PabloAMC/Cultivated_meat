@@ -1541,7 +1541,23 @@ def backtest() -> list:
     c = cell(550.0, LN2 / (61.0 / day))            # 10 um cells; 61 h doubling in animal-free medium
     rows.append(("Chicken, bench perfusion (Pasitka 2024)", "density claimed, g/L", 430.0, 130e6 * 550e-12 * 1000.0,
                  "The report says '43% w/v', but its cell count times the mass of a 10 um cell gives much less. The claimed figure is not cell mass."))
-    # 5. Vow: the one 20 m3 plant, drained and refilled
+    # 5. Lopes and Cruz 2026 (Meatly preprint, Research Square rs-11732439): DF-1 chicken fibroblasts, 1 L acoustic perfusion,
+    # protein-free medium, one run. Rates digitised from its Figs. 1a and 2a, 2d-e for the eight days at 8 vessel volumes a day
+    # (days 10-18); research_notes/evidence_meatly_acoustic_2026.md. Per cell, so the observed side needs no cell mass.
+    run5 = "Chicken DF-1, 1 L acoustic perfusion (Meatly 2026)"
+    rows.append((run5, "density claimed, g/L", 200.0, 66.3e6 * 1000e-12 * 1000.0,
+                 "66.3 million cells per mL. The preprint takes 3 ng a cell, an internal estimate; the same line (DF-1) was "
+                 "measured at about 1.0 ng in suspension (Tufts 2025), which the model column uses."))
+    c = Cells(mass_pg=value("sc_mass_selected_pg"), doubling_h=66.0)      # the run's mean growth, days 11-18
+    nh3, y_lac, lac_held = 1.73, 1.40, 17.5                               # pmol per cell grown; mol/mol; mmol/L in the tank
+    glc = glucose_balance(c.o2_per_kg * 1000.0 / 32.0, nh3 * 1000.0 / c.mass_pg, y_lac) * c.mass_pg / 1000.0   # pmol/cell
+    rows.append((run5, "glucose, pmol per cell grown", 15.4, glc,
+                 "Median of eight daily intervals (9-18). Model: the cells' own balance at 2 ng, the run's 66 h doubling, "
+                 "its ammonia (1.7 pmol a cell) and lactate yield (1.4). At 1 ng the balance gives half."))
+    rows.append((run5, "medium, L per 10^9 cells grown", 56.0 / 54.8, y_lac * glc * 1e-3 / (lac_held / 1000.0),
+                 "8 vessel volumes a day for 7 days against 54.8e9 cells grown per L. Model: the lactate made over the "
+                 "17.5 mmol/L the run held. At 2 ng, about 500 L of medium a kilo."))
+    # 6. Vow: the one 20 m3 plant, drained and refilled
     r = explore(mode="filldraw", charge=value("humbird_plant_charge"))
     rows.append(("Quail, 20 m3 drained and refilled (Vow)", "output, t per m3 a year", (3.7 + 6.5) / 2.0, r["output"],
                  "The stated target is 3.7-6.5, compared here with the model's efficient cells in the same mode."))

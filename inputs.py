@@ -1629,7 +1629,9 @@ REGISTRY: dict[str, Input] = {
         "held by a settler: 5e7 avian cells/mL; all data at a volume fraction of about 0.1 or less", lo=0.1, hi=0.2, mode=0.12),
     "rt_acoustic_cap": Input(1.0, "m3/day per unit", "[Getinge BioSep product page, snippet] the largest acoustic separator: "
         "1,000 L/day (vendor); independent tests reached 200-400 L/day", lo=0.2, hi=1.0, mode=1.0,
-        note="larger units are 'very difficult' because the sound heats the culture (Romann 2023 review)"),
+        note="larger units are 'very difficult' because the sound heats the culture (Romann 2023 review). Lopes and Cruz 2026 "
+        "(Meatly preprint, read in full): a BioSep held 66 million chicken cells/mL in 1 L at 8 L a day; at 5 W its chamber "
+        "reached 60 C and needed air cooling"),
     "rt_acoustic_price": Input(100.0, "$k per unit", "[assumed] no price found (vendor quotes on request)",
         lo=50.0, hi=200.0, mode=100.0),
     "rt_ds_cap": Input(2.0, "m3/h per unit", "[Alfa Laval Culturefuge 100, vendor, snippet] a hermetic, steam-sterilised "

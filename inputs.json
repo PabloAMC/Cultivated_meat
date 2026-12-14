@@ -4999,7 +4999,7 @@
    "value": 1.0,
    "unit": "m3/day per unit",
    "source": "[Getinge BioSep product page, snippet] the largest acoustic separator: 1,000 L/day (vendor); independent tests reached 200-400 L/day",
-   "note": "larger units are 'very difficult' because the sound heats the culture (Romann 2023 review)",
+   "note": "larger units are 'very difficult' because the sound heats the culture (Romann 2023 review). Lopes and Cruz 2026 (Meatly preprint, read in full): a BioSep held 66 million chicken cells/mL in 1 L at 8 L a day; at 5 W its chamber reached 60 C and needed air cooling",
    "evidence_class": "company",
    "range": {
     "kind": "triangular",

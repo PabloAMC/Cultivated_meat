@@ -1,5 +1,18 @@
 # Change log
 
+## 2026-12-14: a chicken-cell run with acoustic perfusion in protein-free medium (Meatly preprint)
+
+- Read in full: Lopes and Cruz 2026, Research Square rs-11732439 (Meatly; one 1 L run; DF-1 chicken fibroblasts, protein-free
+  medium at £0.22 a litre, acoustic cell retention, 66.3 million cells/mL at 8 vessel volumes a day). Note:
+  `research_notes/evidence_meatly_acoustic_2026.md`, with the figures digitised and converted per cell grown.
+- `floor_physics.backtest()` has three new rows (eleven in all; on the page):
+  - its "200 g/L" assumes 3 ng a cell; at the 1.0 ng measured for the same line it is 66 g/L;
+  - glucose per cell grown, 15.4 pmol measured, against 15.6 from the model's cell balance at 2 ng and the run's 66 h doubling;
+  - medium per 10^9 cells grown, 1.02 L measured, against 1.25 L from the lactate made over the level the run held.
+- Source texts: the acoustic settler's "shown" (`retention.py`, `retention_devices.md`) and the `rt_acoustic_cap` note (60 °C
+  at 5 W in the run's separator); the cell-mass table in `study_comparison.md`; `species_cell_parameters.md`.
+- No input moved; no cost or share moved.
+
 ## 2026-11-27 (last): the cut's blend rule is a curve, set from choice studies of meat-plant blends
 
 - `meat_market.blend_kept(cell_share, curve)`: a product that is a share c of cells keeps c ** `blend_curve` of the credit

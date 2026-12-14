@@ -108,7 +108,8 @@ DEVICES = {
                     shown="5e7 cells/mL (Coronel 2020); a 2,000 L tank (Romann 2023); a 3,000 L seed tank",
                     phi_max="rt_settle_phi_max"),
     "acoustic": dict(name="Acoustic settler", how="standing sound waves gather cells into clumps that settle",
-                     shown="200-400 L of permeate a day in independent tests; 1,000 L/day the largest unit sold",
+                     shown="200-400 L of permeate a day in independent tests; 1,000 L/day the largest unit sold; 66 million "
+                           "chicken cells/mL in 1 L at 8 L a day, with air cooling (Meatly 2026 preprint)",
                      phi_max="rt_settle_phi_max"),
     "discstack": dict(name="Disc-stack separator on the outflow", how="a hermetic centrifuge takes the outflow, returns the "
                       "concentrated cells and lets the clear medium go",

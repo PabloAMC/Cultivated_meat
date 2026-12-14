@@ -117,3 +117,11 @@ Ranking at a given temperature: hybridoma lowest, CHO highest, BHK between (ABS)
 - **Bovine suspension density.** No measured single-cell suspension figure found.
 - **HEK293 oxygen uptake.** No value found.
 - **Items marked SNIP.** Sources 4, 6, 7, 8, 12, 14, 25, 30, 32, 33, 34 were not opened; numbers need checking against the papers.
+
+## Added 2026-12-14: chicken DF-1 fibroblasts in protein-free medium (Meatly preprint)
+
+Lopes and Cruz 2026, Research Square rs-11732439 (company preprint, one 1 L run, read in full). DF-1 cells (ATCC CRL-12203),
+39 °C, protein-free chemically defined medium, acoustic perfusion. 66.3 x 10^6 cells/mL on day 18; 95-100% viable. Doubling
+43-63 h at 8 vessel volumes a day (days 11-15), 86-143 h on days 15-18; 66 h on average over days 11-18. Per cell grown
+(medians of eight daily intervals, digitised from the figures): glucose 15 pmol, lactate 21 pmol, ammonia 1.7 pmol. Cell mass
+not measured (3 ng assumed). Details and the conversions: `evidence_meatly_acoustic_2026.md`.
