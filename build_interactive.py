@@ -1696,6 +1696,7 @@ def derived_numbers() -> dict:
         "VESSELS_HTML": _vessels_html(),
         "BACKTEST_HTML": __import__("page_sections").backtest_table(),
         "INDUSTRY_HTML": _industry_html(),
+        "IMPROVEMENT_PATH_HTML": _improvement_path_html(),
         "MEASURED_HTML": _measured_html(),
         **{f"ELAS_{tag}": f"{_familiar_elasticity(dp, R):.1f}".replace("-", "\u2212")
            for tag, R in (("10", 1.0), ("15", 1.5), ("24", 2.42))},
@@ -2092,6 +2093,32 @@ def _vessels_html() -> str:
             f"the largest unit built for animal cells, up to {value('vm_str_m3'):.0f} m³.</p></details>" + ps._vm_pointers())
 
 
+def _improvement_path_html() -> str:
+    """Which lever to move first, for two starting points (improvement_path.py): one collapsible block each, a bar per lever with the
+    dollars it saves along the path. Built here, so every number comes from the module."""
+    import html as _h
+    import improvement_path as IP
+    gaps = {"meatly": "Meatly's 2026 run", "low_lactate": "the low-lactate example"}
+    out = []
+    for case in ("meatly", "low_lactate"):
+        p = IP.path(case)
+        rows = IP.per_lever(p)
+        top = max(r["saved"] for r in rows)
+        c0, c1 = p["rows"][0]["cost"], p["rows"][-1]["cost"]
+        bars = "".join(
+            f"<div class='ipr'><div class='ipl'>{i}. {_h.escape(r['label'])}<span>{IP._num(r['v0'])} to {IP._num(r['v1'])}</span></div>"
+            f"<div class='ipb'><i style='width:{100 * r['saved'] / top:.1f}%'></i><b>saves ${r['saved']:.1f}</b></div></div>"
+            for i, r in enumerate(rows, 1))
+        skip = IP.unused(p)
+        tail = (f"<p class='small'>Never worth a step on this path: {_h.escape('; '.join(x.lower() for x in skip))}.</p>" if skip else "")
+        out.append(f"<details class='scdet ipath'><summary>Starting from {gaps[case]}: ${c0:.0f} a kilo falls to ${c1:.1f}</summary>"
+                   f"<p class='small'>{_h.escape(p['label'])}. Levers in the order the path first pushes them; each bar is the dollars a kilo "
+                   f"of cells (2025 dollars) that lever saves along the path.</p>{bars}{tail}</details>")
+    return ("<p class='small'>Which lever to move first depends on where the cells start. The path moves one lever a quarter of the way "
+            "to its most favourable value, keeps the move that saves most, and repeats. The order is not a forecast. Each lever's scale is a "
+            "judgement, and the method is in <code>research_notes/improvement_path.md</code>.</p>" + "".join(out))
+
+
 def _industry_html() -> str:
     """The model against company cost claims (page_sections.industry_claims), with the rows named as the rest of the page names them."""
     import html as _h
@@ -2305,6 +2332,9 @@ details.level>.lb{padding:2px 0 22px;}
 details.sub{border:1px solid var(--rule);border-radius:8px;padding:8px 12px;margin:14px 0;background:var(--card);}
 details.sub>summary{cursor:pointer;font-weight:600;font-size:.95rem;} details.sub[open]>summary{margin-bottom:8px;}
 .scdet{margin-top:6px;font-size:.84rem;} .scdet summary{cursor:pointer;color:var(--accent);} .scdet ul{margin:4px 0;padding-left:18px;}
+.ipath{margin:8px 0;} .ipr{display:grid;grid-template-columns:minmax(150px,38%) 1fr;gap:8px;align-items:center;margin:5px 0;}
+.ipl{font-size:.82rem;line-height:1.25;} .ipl span{display:block;color:var(--muted);font-size:.76rem;}
+.ipb{display:flex;align-items:center;gap:8px;} .ipb i{display:block;height:14px;background:var(--b5);border-radius:2px;min-width:2px;} .ipb b{font-weight:400;font-size:.78rem;white-space:nowrap;}
 /* ---- tables ---- */
 .scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;} .scrollx+.scrollx{margin-top:18px;}
 table.sctab,table.pt,.blk table{border-collapse:collapse;width:100%;font-size:.84rem;}
@@ -2861,6 +2891,8 @@ cheaper, for three plants running the process one company reports. The dot is th
 <p class="small">Reported runs beside what the cost model gives for the same cells and vessel. Nobody tuned the model to these runs. (Humbird's
 two designs, which the model was tuned to, are left out.) An observed-to-model ratio far from 1 shows where the model is not reliable.</p>
 {{BACKTEST_HTML}}
+<h3>Which improvement to chase first</h3>
+{{IMPROVEMENT_PATH_HTML}}
 <h3>The model beside companies' own cost figures</h3>
 {{INDUSTRY_HTML}}
 <h3>What has and has not been measured</h3>

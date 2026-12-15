@@ -1,5 +1,12 @@
 # Change log
 
+## 2026-12-15 (latest): the improvement path on the page
+
+- The engineering section has a new part, "Which improvement to chase first": two collapsed blocks (Meatly's run, the low-lactate
+  example), one bar per lever with the dollars it saves along the path. Built at page-build time from `improvement_path.py`, so every
+  number comes from the module. The charts in the note now show one bar per lever, with the heatmaps in `*_detail.png`. No input, cost
+  or share moved.
+
 ## 2026-12-15 (later): an improvement path, in place of a gradient
 
 - `improvement_path.py`, `tests/test_improvement_path.py` (in `run_tests.sh`), `research_notes/improvement_path.md` and two charts.
