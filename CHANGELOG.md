@@ -1,5 +1,20 @@
 # Change log
 
+## 2026-12-15: the all-favourable card says why its values are what they are
+
+- `scenarios.why_values_sentence` (added to `story_text("best")`, so the card on the page and the preset text carry it): the
+  $7.02 mixes five kinds of input, each set by its own rule.
+  1. cell traits: the best value of each lever among the model's favourable end, Humbird and the published studies, within the
+     physical limits; no trade-off between traits, no single source with this combination;
+  2. the way the tank is run, the plant, the cell-retention device and the tank design: whichever the engine prices lowest;
+  3. input prices: the current ones, in 2025 dollars, no learning curve;
+  4. financing: a mature food industry's, a yearly charge of 17.3% of the plant's cost against Humbird's 23.6%;
+  5. estimates nobody has measured: their most likely value; the 8-in-10 range varies these and holds (1) and (2) fixed.
+- It also gives the two ways the figure would move: plant and membrane prices that fall with volume take it to $6.30
+  (`market_size_loop.cost_at` at its floors); amino acids at the food-grade price ($11.59 a kilo) take it to $8.41.
+  Every number is read from the inputs or computed; none is typed.
+- No input or cost moved.
+
 ## 2026-12-14: a chicken-cell run with acoustic perfusion in protein-free medium (Meatly preprint)
 
 - Read in full: Lopes and Cruz 2026, Research Square rs-11732439 (Meatly; one 1 L run; DF-1 chicken fibroblasts, protein-free

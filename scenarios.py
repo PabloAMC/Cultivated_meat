@@ -823,10 +823,45 @@ def growth_sentence(key: str) -> str:
             f"A 24-hour doubling would save ${base - fast:.1f} a kilo. A 30-hour doubling would save ${base - mid:.1f}.")
 
 
+def why_values_sentence(key: str) -> str:
+    """Why the all-favourable example has the values it has (2026-12-15). Its figure mixes five kinds of input, each set by its own
+    rule, and the rules are not equally bold: the page says which is which, what the 8-in-10 range holds fixed, and the two
+    things that would move the figure the other way. Every number is read from the inputs or computed here: the food-grade amino
+    acid price through the engine, the learning through market_size_loop (imported here, not at the top: it imports this module)."""
+    if key != "best":
+        return ""
+    import market_size_loop as MS
+    a = all_favourable()
+    base = a["cost"]
+    with fp._inputs_set({"aa_bulk_price": value("nf_aa_price_low")}):
+        dearer = fp.explore(**a["kw"])["total"]
+    learned = MS.cost_at(a["choice"], 1e6)["cost"]            # every price at the lowest its learning curve reaches
+    dial = (f", dialyser membranes at ${value('rt_dial_price'):g} a m\u00b2" if a["device"] == "dialyser" else "")
+    return (
+        f"Why these values. The ${base:.1f} a kilo mixes five kinds of input, each set by its own rule, and the rules are not equally bold. "
+        "(1) The cells' traits take the best value of each lever among this model's favourable end, Humbird's design and the "
+        "published studies, unless it breaks a physical limit. This is the boldest part: one cell with every lever at its best, a "
+        "combination no single source assumes and no cell has shown. The model has no trade-off between traits, so fast growth "
+        "sits beside almost no waste. "
+        "(2) The way the tank is run, the plant, the device that holds the cells back and the tank design are whichever the "
+        "engine prices lowest. None has been shown in this form with animal cells at this size. "
+        f"(3) Input prices are the current ones, in 2025 dollars, with no learning curve: amino acids at ${value('aa_bulk_price'):g} "
+        f"a kilo (feed grade), glucose at ${value('glucose_price'):.2f} a kilo{dial}, and Humbird's 2018 equipment raised "
+        f"{(value('pf_capex_escalation') - 1) * 100:.0f}% for building costs since. "
+        f"(4) The plant is financed like a mature food industry: its yearly charge is {value('plant_charge_mature') * 100:.1f}% of its "
+        f"cost, where Humbird's first plant pays {value('humbird_plant_charge') * 100:.1f}%. "
+        "(5) The estimates nobody has measured sit at their most likely value. Some prices and the financing charge are among "
+        "them. The 8-in-10 range varies these estimates only. It holds the traits in (1) and the designs in (2) fixed, so it does "
+        "not cover whether they can be reached together. "
+        "Two of these rules pull in opposite directions. "
+        f"Plant and membrane prices that fell as volume grew would take the cost to ${learned:.1f}. "
+        f"Amino acids at the food-grade price of ${value('nf_aa_price_low'):g} a kilo would take it to ${dearer:.1f}.")
+
+
 def story_text(key: str) -> str:
     """A scenario's story with what it relies on spelled out (the page's sentence under each scenario's name)."""
     sc = SCENARIOS[key]
-    return " ".join(x for x in (sc.story, tricks_sentence(sc.choice), growth_sentence(key)) if x)
+    return " ".join(x for x in (sc.story, tricks_sentence(sc.choice), growth_sentence(key), why_values_sentence(key)) if x)
 
 
 # ----------------------------------------------------------------------------
