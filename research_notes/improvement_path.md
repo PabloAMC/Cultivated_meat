@@ -1,7 +1,7 @@
 # The improvement path: which lever to move first, and when to switch
 
 Date: 2026-12-15. Code: `improvement_path.py`; test: `tests/test_improvement_path.py`. Costs are 2025 dollars per kg of wet cells.
-Charts: `improvement_path_meatly.png`, `improvement_path_low_lactate.png`.
+Charts: `improvement_path_meatly.png`, `improvement_path_low_lactate.png` (one bar per lever: the dollars it saves along the path). Detail heatmaps: `improvement_path_meatly_detail.png`, `improvement_path_low_lactate_detail.png`.
 
 **The question** (Pablo): is there a good way to show the direction of greatest improvement in the model? A plain gradient is not
 one (section 1). This note uses a greedy path on a common scale (section 2), applied to Meatly's run and to the low-lactate example.
@@ -18,8 +18,8 @@ one (section 1). This note uses a greedy path on a common scale (section 2), app
 Every lever sits on a 0 to 1 scale: 0 at the case's own value, 1 at the all-favourable example's value
 (`scenarios.all_favourable`). The medium cleaned and reused runs from none to 90% of the litres that would clear all the waste
 (electrodialysis, `medium_reuse.md`). At each step the path tries a quarter step of every lever, keeps the one that lowers the
-cost most, and repeats. It stops when no quarter step saves more than half a cent. The charts show the cost along the path and, for
-every lever at every step, what a quarter step would save: the levers light up and fade as the limit changes.
+cost most, and repeats. It stops when no quarter step saves more than half a cent. The main charts show each lever's total saving. The
+detail charts show, for every lever at every step, what a quarter step would save: the levers light up and fade as the limit changes.
 
 **Two limits of the method.** The scale is a judgement: a quarter of the lactate-yield range is not the same effort as a quarter of
 the doubling-time range, so the path ranks where the *dollars* are for an equal share of each range, not where the effort is

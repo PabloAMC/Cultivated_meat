@@ -184,33 +184,99 @@ def markdown(p: dict) -> str:
     return "\n".join(out)
 
 
+def blocks(p: dict) -> list:
+    """The path as one block per run of quarter-steps on the same lever: {key, label, before, after, v0, v1} (costs, and the lever's
+    own value before and after, in its own units)."""
+    levers = {lv.key: lv for lv in p["levers"]}
+    kw, reach = p["start_kw"], p.get("reach", 1.0)
+
+    def val(key, x):
+        lv = levers[key]
+        start = 0.0 if key == "clean_share" else (kw.get(key) if kw.get(key) is not None else value(_DEFAULT_INPUT[key]))
+        return start + x * reach * (lv.end - start)
+
+    out = []
+    for a, b in zip(p["rows"], p["rows"][1:]):
+        k = b["moved"]
+        if out and out[-1]["key"] == k:
+            out[-1].update(after=b["cost"], v1=val(k, b["x"][k]))
+        else:
+            out.append(dict(key=k, label=levers[k].label, before=a["cost"], after=b["cost"],
+                            v0=val(k, a["x"][k]), v1=val(k, b["x"][k])))
+    return out
+
+
+def _num(v: float) -> str:
+    return f"{v:.3g}"
+
+
+def per_lever(p: dict) -> list:
+    """One row per lever the path moved, in the order it was first moved: {key, label, step, saved, v0, v1}: the dollars it saved
+    along the whole path (its runs of steps added) and its value at the start and at the end of the path, in its own units."""
+    out = {}
+    for b in blocks(p):
+        d = out.setdefault(b["key"], dict(key=b["key"], label=b["label"], saved=0.0, v0=b["v0"], v1=b["v1"], step=None))
+        d["saved"] += b["before"] - b["after"]
+        d["v1"] = b["v1"]
+    first = {}
+    for r in p["rows"][1:]:
+        first.setdefault(r["moved"], r["step"])
+    for k, d in out.items():
+        d["step"] = first[k]
+    return sorted(out.values(), key=lambda d: d["step"])
+
+
 def png(p: dict, path_: str) -> None:
+    """Two files: `path_`, one bar per lever (the dollars it saves along the path, in the order they are first pushed), and `path_`
+    with `_detail` before the extension: what a quarter step of every lever would save at every step."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import numpy as np
-    names = {lv.key: lv.label for lv in p["levers"]}
+    esc = lambda t: t.replace("$", r"\$")
+    levers = per_lever(p)
     keys = [lv.key for lv in p["levers"]]
+    start, end = p["rows"][0]["cost"], p["rows"][-1]["cost"]
+    fig, ax = plt.subplots(figsize=(11, 0.6 * len(levers) + 2.4))
+    top = max(d["saved"] for d in levers)
+    labels = []
+    for i, d in enumerate(levers):
+        ax.barh(i, d["saved"], color="#2a4d8f", height=0.6)
+        unit = d["label"].split(",", 1)[1].strip() if "," in d["label"] else ""
+        name = d["label"].split(",")[0]
+        labels.append(esc(f"{i + 1}. {name}\n{_num(d['v0'])} to {_num(d['v1'])} {unit}"))
+        ax.text(d["saved"], i, esc(f"  saves ${d['saved']:.1f}"), va="center", fontsize=9)
+    ax.set_yticks(range(len(levers)), labels, fontsize=9)
+    ax.invert_yaxis()
+    ax.set_xlim(0, top * 1.25)
+    ax.set_xlabel(esc("dollars a kilo of cells saved along the path (2025 dollars)"))
+    ax.set_title(esc(f"{p['label']}\n${start:.0f} a kilo at the start, ${end:.1f} with every lever at its end. "
+                     "Levers in the order the path first pushes them."), fontsize=10, loc="left")
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(path_, dpi=130)
+    plt.close(fig)
+
+    names = {lv.key: lv.label for lv in p["levers"]}
     rows = p["rows"][1:]
     grid = np.full((len(keys), len(rows)), np.nan)
     for j, r in enumerate(rows):
         for i, k in enumerate(keys):
             if k in r["gains"]:
                 grid[i, j] = max(r["gains"][k], 0.0)
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(11, 8), gridspec_kw={"height_ratios": [1, 1.5]}, sharex=True)
-    a1.plot([r["step"] for r in p["rows"]], [r["cost"] for r in p["rows"]], marker="o", color="#2a4d8f")
-    a1.set_ylabel("cost, $ a kilo of cells")
-    a1.set_title(p["label"] + "\nthe cost as the best quarter-step is taken each time", fontsize=10)
-    a1.set_yscale("log")
+    fig, a2 = plt.subplots(figsize=(11, 5))
     im = a2.imshow(np.log10(grid + 0.01), aspect="auto", cmap="viridis", extent=(0.5, len(rows) + 0.5, len(keys) - 0.5, -0.5))
     a2.set_yticks(range(len(keys)), [names[k] for k in keys], fontsize=8)
-    a2.set_xlabel("step")
-    a2.set_title("What a quarter step of each lever would save at that step (log colour, brighter = more)", fontsize=10)
+    a2.set_xlabel("step (a quarter of a lever's range each)")
+    a2.set_title(p["label"] + "\nwhat a quarter step of each lever would save at that step (brighter = more); the box is the one taken",
+                 fontsize=10, loc="left")
     for j, r in enumerate(rows):
         a2.plot(j + 1, keys.index(r["moved"]), marker="s", ms=5, color="#ff6b3d", mfc="none")
     fig.colorbar(im, ax=a2, label="log10 of $ saved a kilo", shrink=0.8)
     fig.tight_layout()
-    fig.savefig(path_, dpi=130)
+    fig.savefig(path_.replace(".png", "_detail.png"), dpi=130)
+    plt.close(fig)
 
 
 def main() -> None:
