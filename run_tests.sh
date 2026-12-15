@@ -29,6 +29,7 @@ TESTS=(
   "growth-factor prices and the fastest doubling time|tests/test_gf_doubling_bounds.py"
   "model audit: global uncertainty and the retail translation|tests/test_audit.py"
   "the path from Humbird's design to the all-favourable case|tests/test_frontier.py"
+  "the greedy improvement path: which lever to move first|tests/test_improvement_path.py"
   "one all-favourable case, and the order of the reference points|tests/test_ordering.py"
   "the filter flux limit|tests/test_filter_flux.py"
   "the model against company claims|tests/test_industry_claims.py"

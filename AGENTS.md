@@ -1052,6 +1052,7 @@ Run from the repository root. The scripts import each other by module name, so t
 - `tests/test_gf_doubling_bounds.py`: growth-factor prices and the fastest doubling time
 - `tests/test_audit.py`: model audit: global uncertainty and the retail translation
 - `tests/test_frontier.py`: the path from Humbird's design to the all-favourable case
+- `tests/test_improvement_path.py`: the greedy improvement path: which lever to move first
 - `tests/test_ordering.py`: one all-favourable case, and the order of the reference points
 - `tests/test_filter_flux.py`: the filter flux limit
 - `tests/test_industry_claims.py`: the model against company claims

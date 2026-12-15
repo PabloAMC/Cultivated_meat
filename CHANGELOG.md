@@ -1,5 +1,19 @@
 # Change log
 
+## 2026-12-15 (later): an improvement path, in place of a gradient
+
+- `improvement_path.py`, `tests/test_improvement_path.py` (in `run_tests.sh`), `research_notes/improvement_path.md` and two charts.
+  A gradient cannot rank the levers (different units; the binding limit switches; a small step misses levers that pay after a long
+  move). Instead each lever goes on a 0 to 1 scale from a case's own value to the all-favourable example's, and a greedy path takes the
+  best quarter-step each time. The charts show the cost along the path and what a quarter-step of every lever would save at every step.
+- Two cases. Meatly's run (66 h doubling, 0.865 mol ammonia and 1.4 mol lactate per mol glucose, 25 and 2.5 mM held, protein-free
+  medium at 22p a litre, acoustic separator): $258 a kilo, falling to $11.9 with every lever at its end. The first three levers are
+  lactate per glucose, the ammonia level held and cleaning and reusing the medium (the largest single saving, and the least certain:
+  the model's electrodialysis figures are secondary). The low-lactate example ($48.68 to $15.5) leads with ammonia made and doubling
+  time; reuse saves little with its filter loop.
+- The order of the first three levers in Meatly's case holds when every end is only half as far.
+- No input, cost or share moved. The case's values are observations in the module (`MEATLY_RUN`), as the back-test's are, not inputs.
+
 ## 2026-12-15: the all-favourable card says why its values are what they are
 
 - `scenarios.why_values_sentence` (added to `story_text("best")`, so the card on the page and the preset text carry it): the
