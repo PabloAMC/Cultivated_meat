@@ -1,5 +1,11 @@
 # Change log
 
+## 2026-12-16: the Meatly cell weight is unmeasured, not wrong
+
+- Wording only. The Meatly notes and the back-test row said the preprint's 3 ng a cell was overstated against 1.0 ng "measured" for the
+  same line. Neither weight was measured in the run, and the 1 ng is a report I could not verify. The notes and the page's row now say
+  so, and give 133 g/L at the model's 2 ng beside the 66 and 200. No input, cost or share moved.
+
 ## 2026-12-15 (latest): the improvement path on the page
 
 - The engineering section has a new part, "Which improvement to chase first": two collapsed blocks (Meatly's run, the low-lactate
@@ -42,7 +48,7 @@
   medium at £0.22 a litre, acoustic cell retention, 66.3 million cells/mL at 8 vessel volumes a day). Note:
   `research_notes/evidence_meatly_acoustic_2026.md`, with the figures digitised and converted per cell grown.
 - `floor_physics.backtest()` has three new rows (eleven in all; on the page):
-  - its "200 g/L" assumes 3 ng a cell; at the 1.0 ng measured for the same line it is 66 g/L;
+  - its "200 g/L" assumes 3 ng a cell, which the run did not measure; at 1 ng (a Tufts report for the same line, unverified) it is 66 g/L, and at the model's 2 ng 133 g/L;
   - glucose per cell grown, 15.4 pmol measured, against 15.6 from the model's cell balance at 2 ng and the run's 66 h doubling;
   - medium per 10^9 cells grown, 1.02 L measured, against 1.25 L from the lactate made over the level the run held.
 - Source texts: the acoustic settler's "shown" (`retention.py`, `retention_devices.md`) and the `rt_acoustic_cap` note (60 °C

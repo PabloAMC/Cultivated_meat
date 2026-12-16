@@ -1546,8 +1546,9 @@ def backtest() -> list:
     # (days 10-18); research_notes/evidence_meatly_acoustic_2026.md. Per cell, so the observed side needs no cell mass.
     run5 = "Chicken DF-1, 1 L acoustic perfusion (Meatly 2026)"
     rows.append((run5, "density claimed, g/L", 200.0, 66.3e6 * 1000e-12 * 1000.0,
-                 "66.3 million cells per mL. The preprint takes 3 ng a cell, an internal estimate; the same line (DF-1) was "
-                 "measured at about 1.0 ng in suspension (Tufts 2025), which the model column uses."))
+                 "66.3 million cells per mL. The run did not weigh its cells. The preprint takes 3 ng a cell, an internal estimate; "
+                 "the model column takes 1 ng, a Tufts 2025 report for the same line (DF-1), not verified. The true "
+                 "density lies between: 133 g/L at the model's 2 ng."))
     c = Cells(mass_pg=value("sc_mass_selected_pg"), doubling_h=66.0)      # the run's mean growth, days 11-18
     nh3, y_lac, lac_held = 1.73, 1.40, 17.5                               # pmol per cell grown; mol/mol; mmol/L in the tank
     glc = glucose_balance(c.o2_per_kg * 1000.0 / 32.0, nh3 * 1000.0 / c.mass_pg, y_lac) * c.mass_pg / 1000.0   # pmol/cell

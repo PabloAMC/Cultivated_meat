@@ -382,7 +382,7 @@ notes, the two books' text, the FDA filings):
 | chicken DF-1 fibroblasts | about 1.0 ng | in suspension | Tufts preprint, 2025 |
 
 Added 2026-12-14: Lopes and Cruz 2026 (Meatly preprint) take 3 ng a cell for the same DF-1 line, "an internal estimate" citing a growth
-simulation (Hauser 2024); it is not a measurement and is not used (`evidence_meatly_acoustic_2026.md`).
+simulation (Hauser 2024); it is not a measurement and is not used. The 1 ng reported for the same line is also unverified (`evidence_meatly_acoustic_2026.md`).
 
 Not used as the bound: Pasitka 2024's 3.3 ng (430 g/L over 130 million cells a mL) and 9.8 ng (1.7 kg over 173 billion cells): both
 are wet-pellet weight over cell count and disagree with each other by a factor of three; the Cultivated Meat book's 3.5 ng, which is

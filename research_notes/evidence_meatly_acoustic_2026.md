@@ -59,7 +59,7 @@ Over days 11-18 the run used 56 L of medium per litre of culture and grew 54.8 x
 
 | cell weight | density on day 18 | medium, L/kg (days 11-18) | medium, L/kg (best day, 14-15) | glucose, mol/kg | lactate | ammonia |
 |---|---:|---:|---:|---:|---:|---:|
-| 1.0 ng (DF-1 measured, Tufts 2025) | 66 g/L | 1,020 | 680 | 15 | 21 | 1.7 |
+| 1.0 ng (DF-1, a Tufts 2025 report, not verified) | 66 g/L | 1,020 | 680 | 15 | 21 | 1.7 |
 | 2.0 ng (the model's `sc_mass_selected_pg`) | 133 g/L | 510 | 340 | 7.7 | 11 | 0.87 |
 | 3.0 ng (the preprint's assumption) | 199 g/L | 340 | 230 | 5.1 | 7.2 | 0.58 |
 
@@ -70,8 +70,10 @@ best day. The authors say the next step is to cut the vessel volumes a day.
 
 `floor_physics.backtest()` now has three rows for this run (on the page under "the back-test against reported runs"):
 
-1. **Density claimed**: 200 g/L against 66 g/L at the 1.0 ng measured for DF-1. The preprint's 3 ng is "an internal estimate",
-   supported by a growth simulation (Hauser et al. 2024) that also assumed it. As with Pasitka's 3.3 ng, it is not used.
+1. **Density claimed**: 200 g/L at 3 ng a cell against 66 g/L at 1 ng. The run did not weigh its cells. The preprint's 3 ng is
+   "an internal estimate", supported by a growth simulation (Hauser et al. 2024) that also assumed it. The 1 ng is a Tufts 2025
+   report for the same line that I could not verify. Neither is a measurement the model can rely on. As with Pasitka's 3.3 ng,
+   the 3 ng is not used. The model's 2 ng gives 133 g/L, and the row's model column uses 1 ng, the low end of the range.
 2. **Glucose per cell grown**: measured 15.4 pmol; the model's cell balance (`glucose_balance`) at 2 ng, the run's 66 h
    doubling, its ammonia and lactate yield gives 15.6. At 1 ng
    the balance gives half the measured glucose. So either these cells weigh about 2 ng or more in this medium, or they burn
@@ -95,7 +97,7 @@ best day. The authors say the next step is to cut the vessel volumes a day.
   is a volume fraction of 0.064, inside `rt_settle_phi_max` (0.12), so the limit does not move. The heat report (60 °C at 5 W in a
   1 L system) supports the note that larger units are hard. The largest unit sold still passes 1,000 L a day: a 20 m³ tank at
   8 VVD would need about 160 of them.
-- Productivity: "742 kg a day from a 20,000 L tank" is the 3 ng figure times 20,000 L. At 1 ng it is about 250 kg.
+- Productivity: "742 kg a day from a 20,000 L tank" is the 3 ng figure (unmeasured) times 20,000 L. At 1 ng it is about 250 kg, at 2 ng about 490 kg.
 
 ## 6. Limits of the source
 
