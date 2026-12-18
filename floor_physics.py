@@ -1410,7 +1410,11 @@ def explore(doubling_h: float = 24.0, mass_pg: float = 3000.0, vessel_m3: float 
     product = cell_share * total + (1.0 - cell_share) * value("pf_blend_filler_price")
     # the measures other cost models report (2026-11-27), per kilo harvested: cost per kg of dry matter and of protein, kg of
     # amino acids and glucose per kg of dry matter (dry-matter feed conversion), kcal of them per kcal of cells (energy feed
-    # conversion), litres of medium per kg (medium_l), and the plant's capital per tonne of cells a year (capex_t_yr, $)
+    # conversion), litres of medium per kg (medium_l), and the plant's capital per tonne of cells a year (capex_t_yr, $).
+    # sty (2026-12-18): the space-time yield GFI's cost tools and GFI APAC's continuous-bioprocessing report (Ryall and
+    # Ravikumar 2026) use, here kg of wet cells harvested per m3 of working volume per calendar day. The report counts days in a
+    # campaign and the biomass before harvest losses, so on its basis these figures are higher by 1 / (uptime x share harvested),
+    # 1.2 to 1.4 for the reference points.
     lip_x, lean_x = lipid_scale(lipid_share)
     dry = value("gb_dry_per_wet")
     protein_kg = dry * value("gb_f_protein") * lean_x
@@ -1420,7 +1424,7 @@ def explore(doubling_h: float = 24.0, mass_pg: float = 3000.0, vessel_m3: float 
     metrics = {"cost_dry": float(total / dry), "cost_protein": float(total / protein_kg), "protein_kg": float(protein_kg),
                "lipid_kg": float(lipid_kg), "kcal_kg": float(kcal_kg), "fcr_dry": float(substrate / dry),
                "fcr_energy": float((substrate * 4000.0 + fat_fed * lipid_kg / live * 9000.0) / kcal_kg),
-               "capex_t_yr": float(capex * 1000.0 / out)}
+               "capex_t_yr": float(capex * 1000.0 / out), "sty": float(out * 1000.0 / (wv * HOURS / 24.0))}
     return {"density": float(x), "limit": limit, "output": float(out), "capex": float(capex), "metrics": metrics,
             "retention_capex": float(ret_capex), "membranes": float(membranes), "protectant": float(protectant),
             "medium_prep_capex": float(prep_capex), "mature_capex": float(mat_capex), "mature_l": float(mat_l / live), "death_share": float(death), "gas_used": float(gas_used), "gas_cells": float(gas_cells), "micro_share": float(micro), "sparger2_capex": float(sparger2_capex),

@@ -15,6 +15,15 @@ Two examples are named in this list. The low-lactate example means cells that ma
       base, sold as mince or nuggets, is not modelled. It needs a cell share for unstructured products and a view on whether such
       a product competes with meat or with plant-based meat. The curve itself rests on meat-plant blends; a choice study that
       varies the share of cultivated cells would replace it.
+- [ ] **Cells that change over long runs** (2026-12-18, `research_notes/gfi_apac_continuous_2026.md`). Long draw-and-fill or
+      continuous campaigns keep growing the same population without restarting from a cell bank. Variants that grow faster
+      under the process may take over even if they lose what the product needs (GFI APAC 2026, section 7.2). The model counts
+      contamination as a constant chance a day (`contamination.py`), but not this. Its perfusion runs last 33 days
+      (`pf_run_days`, about 790 hours). The one industrial example is Quorn's mycoprotein, a filamentous fungus (*Fusarium
+      venenatum*), not animal cells: its campaigns of about 1,000 hours were cut short, among other causes, by highly branched
+      mutant strains. No measurement exists for meat cells. What would settle it: the cells' traits (growth rate, ammonia and
+      lactate made, the product's specification) measured over a meat-cell perfusion of several hundred population doublings.
+      If they drift, the run length (and with it the restarts and the seed trains a year) is set by drift, not contamination.
 - [ ] **Industry-average baselines from GFI**, if and when GFI publishes them: add them to `study_assumptions.py` as a study.
 
 - [ ] **Amino acids left in spent medium** (2026-11-27, `research_notes/nutrient_floor.md` section 9). The nitrogen balance says

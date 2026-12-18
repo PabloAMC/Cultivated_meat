@@ -5452,7 +5452,7 @@ function floorExplore(p,noSearch){
           limits:lims, medium_terms:terms, medium_set_by:setBy, nh3_kg:nh3, lac_kg:lac, column:colR, aa_kg:aaKg, glc_taken_kg:glcTaken, n_kept:F.n_cells*leanX/(aaKg*F.aa_n_kg),
           metrics:(()=>{ const prot=F.dry*F.f_protein*leanX, lipK=F.dry*F.lipid0*lipX, kcal=1000*(4*prot+9*lipK+4*(F.dry-prot-lipK)), sub=(aaKg+glcTaken)/live;   // mirror of explore's metrics
             return {cost_dry:total/F.dry, cost_protein:total/prot, protein_kg:prot, lipid_kg:lipK, kcal_kg:kcal, fcr_dry:sub/F.dry,
-                    fcr_energy:(sub*4000+(p.fat_fed||0)*lipK/live*9000)/kcal, capex_t_yr:capex*1000/out}; })(),
+                    fcr_energy:(sub*4000+(p.fat_fed||0)*lipK/live*9000)/kcal, capex_t_yr:capex*1000/out, sty:out*1000/(wv*365)}; })(),
           rq:rq, o2_kg:cell.qo2/cell.mu, o2_kg_upkeep:o2up, o2_kg_growth:o2gr, co2_kg:rq*cell.qo2/cell.mu};
 }
 // Tornado: each limiting factor moved alone across its range around the current case (mirror of

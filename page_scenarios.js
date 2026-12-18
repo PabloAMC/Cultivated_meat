@@ -1595,7 +1595,8 @@ function tpCalcRender(f){
   const mt=r.metrics;
   if(mt) st.push("<b>The same kilo in the measures other cost models use.</b> A kilo of cells here is 70% water, "+(mt.protein_kg*1000).toFixed(0)+" g of protein and "+(mt.lipid_kg*1000).toFixed(0)+" g of fat ("+mt.kcal_kg.toFixed(0)+" kcal). So "+m1(r.total)+" a kilo is "+m1(mt.cost_dry)+" a kilo of dry matter and "+m1(mt.cost_protein)+" a kilo of protein. "+
     "The cells take up "+(r.aa_kg*1000).toFixed(0)+" g of amino acids and "+(r.glc_taken_kg*1000).toFixed(0)+" g of glucose a kilo grown and keep "+(r.n_kept*100).toFixed(0)+"% of the amino acids' nitrogen: "+mt.fcr_dry.toFixed(1)+" kg of feed a kilo of dry matter, "+mt.fcr_energy.toFixed(1)+" kcal of feed a kcal of cells, in "+r.medium_l.toFixed(0)+" litres of medium. "+
-    "The plant costs $"+Math.round(mt.capex_t_yr).toLocaleString("en-US")+" to build for each tonne of cells it makes a year.");
+    "The plant costs $"+Math.round(mt.capex_t_yr).toLocaleString("en-US")+" to build for each tonne of cells it makes a year. "+
+    "Each m³ of culture gives "+mt.sty.toFixed(1)+" kg of cells a day, averaged over the year (the space-time yield).");
   const shop=shelfPrice(f.cost,state);
   st.push("<b>In the shop.</b> ("+m1(f.cost)+" + "+m2(state.markup_add)+" to reach the shelf) ÷ (1 − the shop's "+(state.retail_margin*100).toFixed(0)+"% margin) = <b>"+m1(shop)+" a kilo as mince</b>.");
   const ms=tpMeats(), ty=f.animals.types;

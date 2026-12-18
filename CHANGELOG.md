@@ -1,5 +1,15 @@
 # Change log
 
+## 2026-12-18: space-time yield; GFI APAC's report on continuous bioprocessing
+
+- `explore()["metrics"]["sty"]`: kg of wet cells harvested per m³ of working volume per calendar day, the measure GFI's cost tools
+  and GFI APAC's report on continuous bioprocessing (Ryall and Ravikumar 2026) use. It is in `scenarios.measures_table`
+  (RESULTS.md, section 1), on the page's worked calculation, and checked between Python and the page. From 2.2 (published cells
+  in batches) to 55.9 (the low-lactate example) and 184.7 (the all-favourable example). No cost or share moves.
+- `research_notes/gfi_apac_continuous_2026.md`: what the report confirms (the medium per kilo set by waste over tolerance, the
+  fill-and-draw output formula, Pasitka's mass basis, the scale of retention devices) and what it adds.
+- TODO.md: cells that change over long campaigns, an unmodelled limit on run length (the report's section 7.2).
+
 ## 2026-11-27 (last): the cut's blend rule is a curve, set from choice studies of meat-plant blends
 
 - `meat_market.blend_kept(cell_share, curve)`: a product that is a share c of cells keeps c ** `blend_curve` of the credit

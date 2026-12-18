@@ -691,25 +691,30 @@ $31.28 there.)
 Cost models do not all count a kilo the same way. This model's kilo is wet cells, 70% water (Humbird's basis): 210 g of protein, 45 g
 of fat and 1,425 kcal. Models that count a wetter or a drier kilo, or a kilo of a blended product, give different figures for the same
 plant. The table gives each reference point per kilo of dry matter and of protein. It also gives the feed it takes from the
-nitrogen and carbon balance (`floor_physics.nutrient_balance`; amino acids and glucose only, not salts) and the plant's capital per
-tonne of cells a year (at most likely values; per kilo harvested unless it says grown):
+nitrogen and carbon balance (`floor_physics.nutrient_balance`; amino acids and glucose only, not salts), the plant's capital per
+tonne of cells a year and the space-time yield: kilos of cells harvested per m³ of culture a day, averaged over the year (at most
+likely values; per kilo harvested unless it says grown):
 
-| reference point | $/kg of cells (70% water) | $/kg of dry matter | $/kg of protein | amino acids, g/kg grown | glucose, g/kg grown | amino-acid nitrogen kept in the cells | amino acids and glucose, kg per kg of dry matter | amino acids and glucose, kcal per kcal of cells | medium, L/kg | plant to build, $ per tonne a year |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1. Published cells: the best meat cells in the published record, grown in batches in a 20 m³ tank | $316.11 | $1053.7 | $1505.3 | 243 | 819 | 95% | 3.65 | 3.07 | 108 | $1,284,722 |
-| 2. Plus process changes and cheaper inputs | $304.85 | $1016.2 | $1451.6 | 243 | 819 | 95% | 3.65 | 3.07 | 108 | $1,284,722 |
-| 3. Plus cells that make less lactate (0.42 mol per mol of glucose) and double every 36 hours, still in batches | $70.02 | $233.4 | $333.4 | 243 | 461 | 95% | 2.41 | 2.03 | 28 | $286,685 |
-| 4. Plus perfusion (the low-lactate example): waste washed out through a cell filter | $48.68 | $162.3 | $231.8 | 243 | 461 | 95% | 2.60 | 2.19 | 39 | $62,291 |
-| 5. Plus a food-grade plant with shared medium | $43.92 | $146.4 | $209.2 | 243 | 461 | 95% | 2.50 | 2.10 | 37 | $44,380 |
-| 6. Plus cells that make almost no ammonia or lactate (0.055 mol a kilo; 0.28 mol per mol of glucose) | $27.32 | $91.1 | $130.1 | 236 | 430 | 98% | 2.46 | 2.07 | 21 | $32,965 |
-| 7. Plus everything else at its favourable end (the all-favourable example) | $7.02 | $23.4 | $33.4 | 236 | 331 | 98% | 2.12 | 1.79 | 12 | $10,835 |
-| Humbird's optimistic design: his enhanced cells in an ordinary perfusion tank | $15.77 | $52.6 | $75.1 | 236 | 361 | 98% | 2.21 | 1.86 | 12 | $42,807 |
+| reference point | $/kg of cells (70% water) | $/kg of dry matter | $/kg of protein | amino acids, g/kg grown | glucose, g/kg grown | amino-acid nitrogen kept in the cells | amino acids and glucose, kg per kg of dry matter | amino acids and glucose, kcal per kcal of cells | medium, L/kg | plant to build, $ per tonne a year | output, kg per m³ of culture a day |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1. Published cells: the best meat cells in the published record, grown in batches in a 20 m³ tank | $316.11 | $1053.7 | $1505.3 | 243 | 819 | 95% | 3.65 | 3.07 | 108 | $1,284,722 | 2.2 |
+| 2. Plus process changes and cheaper inputs | $304.85 | $1016.2 | $1451.6 | 243 | 819 | 95% | 3.65 | 3.07 | 108 | $1,284,722 | 2.2 |
+| 3. Plus cells that make less lactate (0.42 mol per mol of glucose) and double every 36 hours, still in batches | $70.02 | $233.4 | $333.4 | 243 | 461 | 95% | 2.41 | 2.03 | 28 | $286,685 | 10.0 |
+| 4. Plus perfusion (the low-lactate example): waste washed out through a cell filter | $48.68 | $162.3 | $231.8 | 243 | 461 | 95% | 2.60 | 2.19 | 39 | $62,291 | 55.9 |
+| 5. Plus a food-grade plant with shared medium | $43.92 | $146.4 | $209.2 | 243 | 461 | 95% | 2.50 | 2.10 | 37 | $44,380 | 43.5 |
+| 6. Plus cells that make almost no ammonia or lactate (0.055 mol a kilo; 0.28 mol per mol of glucose) | $27.32 | $91.1 | $130.1 | 236 | 430 | 98% | 2.46 | 2.07 | 21 | $32,965 | 55.9 |
+| 7. Plus everything else at its favourable end (the all-favourable example) | $7.02 | $23.4 | $33.4 | 236 | 331 | 98% | 2.12 | 1.79 | 12 | $10,835 | 184.7 |
+| Humbird's optimistic design: his enhanced cells in an ordinary perfusion tank | $15.77 | $52.6 | $75.1 | 236 | 361 | 98% | 2.21 | 1.86 | 12 | $42,807 | 68.2 |
 
 The cells keep 95–98% of the amino-acid nitrogen they take up, so they eat 2.1–3.7 kg of amino acids and glucose per kg of dry
 matter. GFI's December 2025 estimates of the amino acids a kilo of cells needs (200–650 g) reach about three times the 236–243 g
 here. Above 0.232 kg the model reads the difference as nitrogen left unused in spent medium or secreted as other amino acids
 (`research_notes/nutrient_floor.md`, section 9). The capital per tonne a year spans a factor of a hundred, from $1.3 million (published
 cells in batches) to $11,000 (the all-favourable example), and that span is most of the span in cost.
+
+The space-time yield runs from 2 kg a day per m³ (published cells in batches) to 185 (the all-favourable example). GFI APAC's report
+on continuous bioprocessing (Ryall and Ravikumar 2026) uses the same measure, but counts only days within a campaign and the cells
+before harvest losses; on that basis the figures here would be 1.2 to 1.4 times higher (`research_notes/gfi_apac_continuous_2026.md`).
 
 ### Against fourteen published cost studies (`study_assumptions.py`, `research_notes/study_comparison.md`)
 
