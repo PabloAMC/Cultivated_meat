@@ -15,6 +15,13 @@ Two examples are named in this list. The low-lactate example means cells that ma
       base, sold as mince or nuggets, is not modelled. It needs a cell share for unstructured products and a view on whether such
       a product competes with meat or with plant-based meat. The curve itself rests on meat-plant blends; a choice study that
       varies the share of cultivated cells would replace it.
+- [ ] **Porcine suspension preprint, 2,000 L run** (2026-12-30, `research_notes/evidence_joes_porcine_2026.md`). No input changed.
+      Three things to settle before any input moves: (1) the paper's "wet biomass" is 12.9% dry by its own estimate but about
+      cells' own volume by its cell counts, so its 30 L of medium a kilo is 30-70 L in this model's unit; (2) the 21 h doubling,
+      6-7 mM ammonia tolerance and about 4 ng a cell are from one company line in a $9.41 a litre medium; (3) 50-60 million
+      cells/mL in a 12.5 L rocking bag may justify raising `vm_x_meat_shown` for vessels of 1 m³ or more (the 2,000 L maximum
+      was 14.2 million cells/mL), which moves the page's caps and needs the full test run. A second source or the authors'
+      dry-mass and cell-count data would decide.
 - [ ] **Industry-average baselines from GFI**, if and when GFI publishes them: add them to `study_assumptions.py` as a study.
 
 - [ ] **Amino acids left in spent medium** (2026-11-27, `research_notes/nutrient_floor.md` section 9). The nitrogen balance says
